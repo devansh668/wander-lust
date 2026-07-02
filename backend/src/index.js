@@ -32,6 +32,9 @@ const morgan  = require('morgan');
 const destinationsRouter        = require('./routes/destinations');
 const enquiriesRouter           = require('./routes/enquiries');
 const healthRouter              = require('./routes/health');
+const authRouter                = require('./routes/auth');
+const packagesRouter            = require('./routes/packages');
+const contentRouter             = require('./routes/content');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 // ─── App Setup ────────────────────────────────────────────────────────────────
@@ -69,7 +72,10 @@ app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
 // ─── Routes ───────────────────────────────────────────────────────────────────
 
 app.use('/api/health',       healthRouter);
+app.use('/api/auth',         authRouter);
 app.use('/api/destinations', destinationsRouter);
+app.use('/api/packages',     packagesRouter);
+app.use('/api/content',      contentRouter);
 app.use('/api/enquiries',    enquiriesRouter);
 
 // ─── Root welcome ─────────────────────────────────────────────────────────────

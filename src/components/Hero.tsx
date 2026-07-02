@@ -7,7 +7,7 @@ interface HeroProps {
   onOpenEnquiry: () => void;
 }
 
-const heroImages = [
+const defaultImages = [
   '/images/santorini_hero.png',
   '/images/hero_manali.jpg',
   '/images/hero_dhanaulti.jpg',
@@ -17,19 +17,43 @@ const heroImages = [
 
 export default function Hero({ onOpenEnquiry }: HeroProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [content, setContent] = useState({
+    title: 'Discover Amazing <br />Places with <span class="gradient-text italic font-serif font-medium">Us</span>',
+    subtitle: 'Custom travel packages, unforgettable experiences and memories that last a lifetime. Find your next adventure today.',
+    images: defaultImages
+  });
+
+  useEffect(() => {
+    const fetchContent = async () => {
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001'}/api/content/hero`);
+        const data = await res.json();
+        if (data.success && data.data) {
+          setContent(prev => ({
+            title: data.data.title || prev.title,
+            subtitle: data.data.subtitle || prev.subtitle,
+            images: data.data.imageUrl ? [data.data.imageUrl] : defaultImages
+          }));
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchContent();
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
+      setCurrentSlide((prev) => (prev + 1) % content.images.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [content.images.length]);
 
   return (
     <section className="relative w-full h-[620px] md:h-[680px] flex items-center justify-start overflow-hidden bg-slate-900">
       
       {/* Background Image Slider */}
-      {heroImages.map((img, idx) => (
+      {content.images.map((img, idx) => (
         <div 
           key={img}
           className={`absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out ${
@@ -54,14 +78,14 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
           </div>
 
           {/* Heading */}
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight mb-6">
-            Discover Amazing <br />
-            Places with <span className="gradient-text italic font-serif font-medium">Us</span>
-          </h1>
+          <h1 
+            className="font-display text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight mb-6"
+            dangerouslySetInnerHTML={{ __html: content.title }}
+          />
 
           {/* Description */}
           <p className="text-base sm:text-lg text-slate-600 font-medium mb-8 max-w-lg">
-            Custom travel packages, unforgettable experiences and memories that last a lifetime. Find your next adventure today.
+            {content.subtitle}
           </p>
 
           {/* CTA Buttons */}

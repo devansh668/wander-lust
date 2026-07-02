@@ -12,6 +12,7 @@ const express = require('express');
 const { body, query, validationResult } = require('express-validator');
 const { dbConnect, getMockData, saveMockData } = require('../db');
 const { Destination } = require('../models');
+const { authenticateAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -123,6 +124,7 @@ router.get('/:id', async (req, res) => {
 
 router.post(
   '/',
+  authenticateAdmin,
   [
     body('name').notEmpty().withMessage('Name is required.'),
     body('location').notEmpty().withMessage('Location is required.'),
@@ -165,6 +167,7 @@ router.post(
 
 router.put(
   '/:id',
+  authenticateAdmin,
   [
     body('rating').optional().isFloat({ min: 0, max: 5 }),
     body('price').optional().isFloat({ min: 0 }),
@@ -209,7 +212,7 @@ router.put(
 
 // ─── DELETE /api/destinations/:id ────────────────────────────────────────────
 
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', authenticateAdmin, async (req, res) => {
   try {
     const conn = await dbConnect();
     const { id } = req.params;

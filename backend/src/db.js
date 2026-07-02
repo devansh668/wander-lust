@@ -104,13 +104,35 @@ const DEFAULT_DESTINATIONS = [
   },
 ];
 
+const DEFAULT_PACKAGES = [
+  { _id: 'pkg_1', title: 'Kerala Highlights', duration: '5N/6D', price: 499, image: '/images/kerala_package.png', rating: 4.8 },
+  { _id: 'pkg_2', title: 'Maldives Escape', duration: '4N/5D', price: 1299, image: '/images/maldives_package.png', rating: 4.9 },
+  { _id: 'pkg_3', title: 'Swiss Alps Tour', duration: '6N/7D', price: 1899, image: '/images/switzerland_package.png', rating: 4.7 },
+  { _id: 'pkg_4', title: 'Dubai Luxury', duration: '4N/5D', price: 899, image: '/images/dubai_package.png', rating: 4.6 },
+  { _id: 'pkg_5', title: 'Bali Retreat', duration: '5N/6D', price: 799, image: '/images/bali_package.png', rating: 4.8 },
+  { _id: 'pkg_6', title: 'Andaman Bliss', duration: '5N/6D', price: 649, image: '/images/pkg_andaman.png', rating: 4.7 },
+];
+
+const DEFAULT_SITECONTENT = [
+  { _id: 'sc_hero', section: 'hero', data: { 
+      title: 'Let\'s create your dream vacation', 
+      subtitle: 'Discover breathtaking destinations, curated packages, and unforgettable experiences with our expert travel guides.', 
+      imageUrl: '/images/hero_tokyo.jpg' 
+  }}
+];
+
 /** Ensures the mockDb.json file exists with seed data. */
 function initializeMockDb() {
   if (!fs.existsSync(MOCK_DB_FILE)) {
     fs.mkdirSync(path.dirname(MOCK_DB_FILE), { recursive: true });
     fs.writeFileSync(
       MOCK_DB_FILE,
-      JSON.stringify({ destinations: DEFAULT_DESTINATIONS, enquiries: [] }, null, 2)
+      JSON.stringify({ 
+        destinations: DEFAULT_DESTINATIONS, 
+        packages: DEFAULT_PACKAGES,
+        siteContent: DEFAULT_SITECONTENT,
+        enquiries: [] 
+      }, null, 2)
     );
     console.log('📄 Created mockDb.json with seed data');
   }
@@ -124,7 +146,12 @@ function getMockData() {
     return JSON.parse(raw);
   } catch (err) {
     console.error('Error reading mockDb.json, using defaults:', err.message);
-    return { destinations: DEFAULT_DESTINATIONS, enquiries: [] };
+    return { 
+      destinations: DEFAULT_DESTINATIONS, 
+      packages: DEFAULT_PACKAGES,
+      siteContent: DEFAULT_SITECONTENT,
+      enquiries: [] 
+    };
   }
 }
 

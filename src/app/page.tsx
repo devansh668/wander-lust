@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import SearchWidget from '@/components/SearchWidget';
 import Destinations from '@/components/Destinations';
+import Packages from '@/components/Packages';
 import Footer from '@/components/Footer';
 import EnquiryModal from '@/components/EnquiryModal';
 import { Phone, Mail, MapPin, Landmark, ExternalLink, ChevronDown, ChevronUp, HelpCircle, ArrowRight } from 'lucide-react';
@@ -108,6 +109,8 @@ export default function Home() {
       {/* Core Destinations Section */}
       <main className="flex-grow">
         <Destinations onSelectDestination={handleOpenDestinationEnquiry} />
+
+        <Packages />
 
         {/* About Us Section */}
         <section id="about-us" className="py-20 bg-white border-t border-slate-100">

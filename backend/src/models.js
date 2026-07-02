@@ -29,6 +29,23 @@ const EnquirySchema = new mongoose.Schema({
   createdAt:   { type: Date, default: Date.now },
 });
 
+// ─── Package ──────────────────────────────────────────────────────────────────
+
+const PackageSchema = new mongoose.Schema({
+  title:    { type: String, required: true },
+  duration: { type: String, required: true },
+  price:    { type: Number, required: true },
+  image:    { type: String, required: true },
+  rating:   { type: Number, required: true, min: 0, max: 5 },
+});
+
+// ─── SiteContent ──────────────────────────────────────────────────────────────
+
+const SiteContentSchema = new mongoose.Schema({
+  section: { type: String, required: true, unique: true }, // e.g. "hero", "about"
+  data:    { type: mongoose.Schema.Types.Mixed, required: true }, // arbitrary JSON data
+});
+
 // Prevent model re-registration on hot reloads
 const Destination =
   mongoose.models.Destination || mongoose.model('Destination', DestinationSchema);
@@ -36,4 +53,10 @@ const Destination =
 const Enquiry =
   mongoose.models.Enquiry || mongoose.model('Enquiry', EnquirySchema);
 
-module.exports = { Destination, Enquiry };
+const PackageModel =
+  mongoose.models.Package || mongoose.model('Package', PackageSchema);
+
+const SiteContent =
+  mongoose.models.SiteContent || mongoose.model('SiteContent', SiteContentSchema);
+
+module.exports = { Destination, Enquiry, Package: PackageModel, SiteContent };
